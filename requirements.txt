@@ -1,0 +1,37 @@
+# ─── Core RAG Dependencies ────────────────────────────────────
+# Document loading
+PyMuPDF==1.24.5          # PDF parsing (fitz)
+python-docx==1.1.2       # DOCX parsing
+
+# FastAPI backend + HTTP client for Streamlit UI
+fastapi==0.111.1
+uvicorn[standard]==0.30.3
+python-multipart==0.0.9   # required for FastAPI file uploads
+requests==2.32.3          # Streamlit → FastAPI HTTP calls
+
+# Embeddings — HuggingFace sentence-transformers
+sentence-transformers==3.0.1
+torch==2.3.1              # CPU-only; no GPU required
+transformers==4.43.3
+huggingface-hub==0.24.5
+
+# Vector database — FAISS ships pre-built Windows wheels (no C++ compiler needed)
+faiss-cpu==1.8.0
+
+# LLM via OpenRouter (OpenAI-compatible)
+openai==1.57.0            # >=1.52.0 required — fixes httpx proxies compat
+
+# Utilities
+python-dotenv==1.0.1
+tqdm==4.66.4
+numpy==1.26.4
+rich==13.7.1              # Beautiful CLI output
+# Pin to suppress requests urllib3/charset-normalizer version warnings
+urllib3==2.2.3
+charset-normalizer==3.3.2
+
+# PDF generation (for sample knowledge document)
+reportlab==4.2.2
+
+# ─── Web UI (Optional Streamlit bonus) ────────────────────────
+streamlit==1.36.0
